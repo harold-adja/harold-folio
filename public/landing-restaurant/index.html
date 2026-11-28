@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#120f0d">
+<title>La Braise d'Or | Restaurant à Cotonou – Commandez sur WhatsApp</title>
+<meta name="description" content="La Braise d'Or, restaurant à Cotonou : poulet et poisson braisés, igname pilée, riz jollof. Commandez en ligne et recevez votre repas chaud. Page exemple.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#120f0d;
+  --bg2:#1a1511;
+  --card:#211a15;
+  --line:rgba(255,255,255,.1);
+  --text:#fbf3e8;
+  --muted:#b9a995;
+  --fire:#ff5a1f;
+  --fire2:#ff8a3d;
+  --gold:#ffc53d;
+  --leaf:#3fbf6f;
+  --wa:#25d366;
+  --radius:22px;
+  --display:'Archivo','Arial Narrow',Impact,sans-serif;
+  --body:'Figtree',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{font-family:var(--body);background:var(--bg);color:var(--text);line-height:1.6;font-size:17px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,h4{font-family:var(--display);font-stretch:75%;font-weight:800;line-height:1;letter-spacing:.005em;text-transform:uppercase}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+section{padding:92px 0;position:relative}
+.head{max-width:680px;margin-bottom:42px}
+.head h2{font-size:clamp(2.4rem,6.5vw,4rem);margin-bottom:12px}
+.head p{color:var(--muted);font-size:1.08rem}
+
+/* Boutons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font:700 1rem var(--body);padding:15px 28px;border-radius:999px;text-decoration:none;border:0;cursor:pointer;transition:transform .15s,box-shadow .2s,background .2s}
+.btn:active{transform:scale(.97)}
+.btn-fire{background:linear-gradient(135deg,var(--fire),var(--fire2));color:#1a0a02;box-shadow:0 14px 34px -12px rgba(255,90,31,.85)}
+.btn-fire:hover{box-shadow:0 18px 42px -10px rgba(255,90,31,1)}
+.btn-wa{background:var(--wa);color:#04210f;box-shadow:0 14px 30px -12px rgba(37,211,102,.8)}
+.btn-line{border:1.5px solid var(--line);background:rgba(255,255,255,.04)}
+.btn-line:hover{border-color:#fff}
+.btn-sm{padding:10px 18px;font-size:.92rem}
+.wa-ico{width:20px;height:20px;fill:currentColor;flex:none}
+
+/* Header */
+header{position:sticky;top:0;z-index:60;background:rgba(18,15,13,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:70px;gap:14px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 1.55rem var(--display);font-stretch:75%;text-transform:uppercase;letter-spacing:.01em}
+.logo svg{width:30px;height:30px}
+.logo b{color:var(--gold)}
+nav ul{display:flex;gap:28px;list-style:none}
+nav a{text-decoration:none;color:var(--muted);font-weight:500;font-size:.96rem}
+nav a:hover{color:#fff}
+.cart-btn{position:relative;display:inline-flex;align-items:center;gap:9px;padding:10px 18px;border-radius:999px;background:var(--card);border:1px solid var(--line);cursor:pointer;font-weight:700;font-size:.95rem}
+.cart-btn:hover{border-color:var(--fire)}
+.cart-btn svg{width:20px;height:20px}
+.count{min-width:22px;height:22px;border-radius:11px;background:var(--fire);color:#1a0a02;font-size:.8rem;display:grid;place-items:center;padding:0 6px}
+.bump{animation:bump .4s}
+@keyframes bump{40%{transform:scale(1.35)}}
+
+/* Hero */
+.hero{padding:44px 0 80px;overflow:hidden;min-height:calc(100svh - 70px);display:flex;align-items:center}
+#embers{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(700px 520px at 78% 48%,rgba(255,90,31,.25),transparent 65%),radial-gradient(500px 400px at 5% 90%,rgba(255,197,61,.08),transparent 60%)}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:center;width:100%}
+.status{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);background:rgba(255,255,255,.05);padding:8px 16px;border-radius:999px;font-size:.9rem;font-weight:600;margin-bottom:24px}
+.status i{width:9px;height:9px;border-radius:50%;background:var(--muted);display:block}
+.status.open i{background:var(--leaf);box-shadow:0 0 0 0 rgba(63,191,111,.6);animation:ping 2s infinite}
+.status.closed i{background:var(--fire)}
+@keyframes ping{70%{box-shadow:0 0 0 10px rgba(63,191,111,0)}100%{box-shadow:0 0 0 0 rgba(63,191,111,0)}}
+.hero h1{font-size:clamp(3rem,8.4vw,6.4rem);margin-bottom:22px}
+.hero h1 span{display:block}
+.hero h1 .fire{background:linear-gradient(90deg,var(--gold),var(--fire));-webkit-background-clip:text;background-clip:text;color:transparent}
+.craving{font-size:1.15rem;color:var(--muted);margin-bottom:28px;min-height:1.7em}
+.craving b{color:var(--gold);font-weight:700;display:inline-block;transition:opacity .35s,transform .35s}
+.craving b.out{opacity:0;transform:translateY(8px)}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:34px}
+.perks{display:flex;flex-wrap:wrap;gap:12px 26px;list-style:none;color:var(--muted);font-size:.95rem}
+.perks li::before{content:"✓ ";color:var(--leaf);font-weight:800}
+
+.plate-wrap{position:relative;display:flex;justify-content:center;align-items:center;perspective:900px}
+.plate{width:min(500px,92vw);height:auto;filter:drop-shadow(0 40px 50px rgba(0,0,0,.55));transition:transform .2s ease-out;animation:floaty 7s ease-in-out infinite}
+@keyframes floaty{50%{translate:0 -10px}}
+.steam path{fill:none;stroke:rgba(255,255,255,.35);stroke-width:5;stroke-linecap:round;animation:steam 3.4s ease-in-out infinite;transform-origin:center bottom}
+.steam path:nth-child(2){animation-delay:.9s}.steam path:nth-child(3){animation-delay:1.8s}
+@keyframes steam{0%{opacity:0;transform:translateY(14px)}40%{opacity:.8}100%{opacity:0;transform:translateY(-26px)}}
+.sticker{position:absolute;background:var(--gold);color:#1a1000;font:800 .95rem var(--display);font-stretch:75%;text-transform:uppercase;padding:9px 15px;border-radius:12px;box-shadow:0 14px 30px -10px rgba(0,0,0,.6);transform:rotate(-6deg)}
+.sticker.s1{top:8%;left:2%}
+.sticker.s2{bottom:10%;right:0;background:#fff;transform:rotate(5deg)}
+
+/* Plat du jour */
+.today{padding:0 0 30px}
+.today-card{display:grid;grid-template-columns:auto 1fr auto;gap:26px;align-items:center;background:linear-gradient(120deg,rgba(255,90,31,.2),rgba(255,197,61,.1));border:1px solid rgba(255,138,61,.4);border-radius:var(--radius);padding:24px 28px}
+.today-card .big{font-size:4rem;line-height:1}
+.today-card small{color:var(--gold);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:.8rem}
+.today-card h3{font-size:2rem;margin:4px 0}
+.today-card p{color:var(--muted);font-size:.97rem}
+
+/* Menu */
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:30px}
+.tab{padding:11px 20px;border-radius:999px;border:1.5px solid var(--line);background:transparent;cursor:pointer;font-weight:700;font-size:.95rem;transition:.2s}
+.tab:hover{border-color:var(--fire2)}
+.tab[aria-selected="true"]{background:var(--fire);border-color:var(--fire);color:#1a0a02}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.dish{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s;animation:pop .5s both}
+.dish:hover{transform:translateY(-6px);border-color:rgba(255,138,61,.6)}
+@keyframes pop{from{opacity:0;transform:translateY(18px) scale(.97)}}
+.vis{position:relative;height:170px;display:grid;place-items:center;overflow:hidden}
+.vis::before{content:"";position:absolute;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fffaf0,#e6dac8 60%,#b8a98f);box-shadow:inset 0 0 0 8px rgba(255,255,255,.35),0 18px 30px -10px rgba(0,0,0,.6);transition:transform .4s}
+.dish:hover .vis::before{transform:scale(1.07) rotate(8deg)}
+.vis .emo{position:relative;font-size:4.2rem;filter:drop-shadow(0 8px 8px rgba(0,0,0,.35));transition:transform .4s}
+.dish:hover .vis .emo{transform:scale(1.12) rotate(-6deg)}
+.vis img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tag{position:absolute;top:12px;left:12px;background:rgba(0,0,0,.55);backdrop-filter:blur(6px);font-size:.75rem;font-weight:700;padding:4px 10px;border-radius:999px}
+.dish-body{padding:18px 18px 20px;display:flex;flex-direction:column;flex:1}
+.dish h4{font-size:1.4rem;margin-bottom:6px}
+.dish p{color:var(--muted);font-size:.92rem;line-height:1.45;margin-bottom:16px;flex:1}
+.buy{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.price{font:800 1.3rem var(--display);font-stretch:75%;color:var(--gold)}
+.price small{font:500 .75rem var(--body);color:var(--muted);margin-left:3px}
+.add{background:var(--fire);color:#1a0a02;border:0;border-radius:999px;padding:9px 16px;font-weight:700;cursor:pointer;font-size:.9rem;transition:.15s}
+.add:hover{background:var(--fire2)}
+.step{display:inline-flex;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:999px}
+.step button{width:36px;height:36px;border:0;background:transparent;cursor:pointer;font-size:1.2rem;font-weight:700;border-radius:50%}
+.step button:hover{color:var(--fire2)}
+.step span{min-width:24px;text-align:center;font-weight:700}
+.note{margin-top:22px;color:var(--muted);font-size:.88rem}
+
+/* Comment commander */
+.how{background:var(--bg2)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:s}
+.st{border:1px solid var(--line);border-radius:var(--radius);padding:28px 24px;background:rgba(255,255,255,.03);counter-increment:s}
+.st::before{content:counter(s);display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--gold);color:#1a1000;font:800 1.4rem var(--display);margin-bottom:16px}
+.st h3{font-size:1.6rem;margin-bottom:8px}
+.st p{color:var(--muted)}
+
+/* Atouts */
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.w{padding:8px 0 8px 22px;border-left:3px solid var(--fire)}
+.w h3{font-size:1.6rem;margin-bottom:8px}
+.w p{color:var(--muted)}
+
+/* Infos */
+.info{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:30px}
+.box h3{font-size:1.8rem;margin-bottom:16px}
+.hours{list-style:none}
+.hours li{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid var(--line)}
+.hours li:first-child{border-top:0}
+.hours li.today-h{color:var(--gold);font-weight:700}
+.box p{color:var(--muted)}
+.box p + p{margin-top:8px}
+
+.final{text-align:center;background:linear-gradient(135deg,var(--fire),#b32d05);border-radius:30px;padding:64px 22px;color:#fff;position:relative;overflow:hidden}
+.final h2{font-size:clamp(2.4rem,7vw,4.6rem);margin-bottom:12px}
+.final p{max-width:520px;margin:0 auto 28px;color:#ffe9dc}
+.final .btn{background:#fff;color:#2a0d03;box-shadow:0 16px 30px -12px rgba(0,0,0,.5)}
+footer{padding:30px 0 110px;color:var(--muted);font-size:.9rem;text-align:center;border-top:1px solid var(--line);margin-top:70px}
+footer a{color:var(--gold);font-weight:600}
+
+/* Panier */
+.veil{position:fixed;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .3s;z-index:80}
+.veil.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--bg2);border-left:1px solid var(--line);z-index:90;display:flex;flex-direction:column;transform:translateX(105%);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.drawer.on{transform:none}
+.d-head{display:flex;align-items:center;justify-content:space-between;padding:20px 22px;border-bottom:1px solid var(--line)}
+.d-head h3{font-size:1.8rem}
+.x{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:transparent;cursor:pointer;font-size:1.3rem}
+.d-body{flex:1;overflow-y:auto;padding:8px 22px 20px}
+.empty{text-align:center;color:var(--muted);padding:50px 10px}
+.empty b{display:block;font-size:3rem;margin-bottom:8px}
+.line-item{display:grid;grid-template-columns:1fr auto;gap:6px 12px;padding:16px 0;border-bottom:1px solid var(--line)}
+.line-item .n{font-weight:700}
+.line-item .p{color:var(--gold);font-weight:700;text-align:right}
+.line-item .step{justify-self:start}
+.order{padding:18px 22px 22px;border-top:1px solid var(--line);background:var(--bg)}
+.total{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px;font-weight:600}
+.total b{font:800 1.9rem var(--display);font-stretch:75%;color:var(--gold)}
+.modes{display:flex;gap:8px;margin-bottom:12px}
+.modes input{position:absolute;opacity:0;pointer-events:none}
+.modes label{flex:1;text-align:center;padding:10px 6px;border:1.5px solid var(--line);border-radius:12px;cursor:pointer;font-weight:600;font-size:.85rem}
+.modes input:checked + label{background:var(--fire);border-color:var(--fire);color:#1a0a02}
+.modes input:focus-visible + label{outline:3px solid var(--gold);outline-offset:2px}
+.f{width:100%;font:500 1rem var(--body);padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--text);margin-bottom:10px}
+.f:focus{outline:3px solid var(--gold);border-color:transparent}
+.err{color:#ff9b8a;font-size:.88rem;min-height:1.3em;margin-bottom:6px}
+.order .btn{width:100%}
+.fab{position:fixed;left:14px;right:14px;bottom:14px;z-index:70;display:none;justify-content:space-between;align-items:center;background:var(--fire);color:#1a0a02;border:0;border-radius:18px;padding:15px 20px;font-weight:800;box-shadow:0 18px 40px -10px rgba(0,0,0,.7);cursor:pointer}
+.toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,30px);background:#fff;color:#1a0a02;font-weight:700;padding:11px 20px;border-radius:999px;opacity:0;pointer-events:none;transition:.3s;z-index:95;box-shadow:0 14px 30px -10px rgba(0,0,0,.6)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:grid;place-items:center;padding:20px;z-index:120}
+.modal[hidden]{display:none}
+.mbox{background:var(--bg2,#1a1411);border:1px solid var(--line);border-radius:22px;padding:26px;max-width:480px;width:100%}
+.mbox h3{font-size:1.6rem;margin-bottom:8px}
+.mbox p{color:#c9bfb6;font-size:.95rem;margin-bottom:14px}
+.mbox pre{white-space:pre-wrap;font:500 .95rem inherit;font-family:inherit;background:rgba(0,0,0,.3);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:16px;max-height:40vh;overflow:auto}
+.mrow{display:flex;gap:10px;flex-wrap:wrap}
+@media (max-width:1000px){
+  nav{display:none}
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .hero-grid,.info{grid-template-columns:1fr}
+  .hero{min-height:0}
+  .plate-wrap{order:-1;margin-bottom:-10px}
+  .plate{width:min(380px,86vw)}
+  .steps,.why{grid-template-columns:1fr}
+  .today-card{grid-template-columns:auto 1fr}
+  .today-card .btn{grid-column:1/-1}
+}
+@media (max-width:560px){
+  body{font-size:16px}
+  section{padding:64px 0}
+  .grid{grid-template-columns:1fr}
+  .hero-cta .btn{width:100%}
+  .today-card{padding:20px}
+  .today-card .big{font-size:3rem}
+  .fab{display:flex}
+  .cart-btn span.t{display:none}
+  .sticker.s1{top:0;left:0}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .plate,.steam path,.status.open i{animation:none}
+  .dish{animation:none}
+  *{transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#haut" aria-label="La Braise d'Or, accueil">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2c1 5 7 8 7 15a7 7 0 0 1-14 0c0-3 1.6-4.6 3-6 .3 2 1.4 3 2.4 3.4C13.6 10 14.2 5.8 16 2z" fill="#ff5a1f"/><path d="M16 14c.6 2.6 3.6 4 3.6 7a3.6 3.6 0 0 1-7.2 0c0-1.7 1-2.7 1.8-3.6.2 1 .7 1.5 1.3 1.8-.3-2.2.1-3.7.5-5.2z" fill="#ffc53d"/></svg>
+      La Braise <b>d'Or</b>
+    </a>
+    <nav aria-label="Navigation principale">
+      <ul>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#commander">Commander</a></li>
+        <li><a href="#pourquoi">Notre cuisine</a></li>
+        <li><a href="#infos">Horaires</a></li>
+      </ul>
+    </nav>
+    <button class="cart-btn" id="openCart" type="button" aria-label="Ouvrir le panier">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6h15l-1.5 9h-12z"/><path d="M6 6 5 3H2"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg>
+      <span class="t">Panier</span><span class="count" id="count">0</span>
+    </button>
+  </div>
+</header>
+
+<main id="haut">
+<section class="hero">
+  <canvas id="embers" aria-hidden="true"></canvas>
+  <div class="wrap hero-grid">
+    <div>
+      <div class="status" id="status"><i></i><span>Vérification des horaires…</span></div>
+      <h1><span>Du braisé</span><span class="fire">fumant,</span><span>livré chaud.</span></h1>
+      <p class="craving">Aujourd'hui, j'ai envie de <b id="craving">poulet braisé</b></p>
+      <div class="hero-cta">
+        <a class="btn btn-fire" href="#menu">Voir le menu</a>
+        <a class="btn btn-line" href="#commander">Comment commander</a>
+      </div>
+      <ul class="perks">
+        <li>Grillé au charbon de bois</li>
+        <li>Commande en 2 minutes</li>
+        <li>Livraison ou à emporter</li>
+      </ul>
+    </div>
+    <div class="plate-wrap" id="plateWrap">
+      <svg class="plate" id="plate" viewBox="0 0 400 400" role="img" aria-label="Assiette de poulet braisé, riz, alloco et sauce tomate">
+        <defs>
+          <radialGradient id="rim" cx="40%" cy="35%" r="75%"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d8ccbb"/></radialGradient>
+          <radialGradient id="well" cx="45%" cy="40%" r="70%"><stop offset="0" stop-color="#fffaf1"/><stop offset="1" stop-color="#eadfcd"/></radialGradient>
+          <radialGradient id="sauce" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#e2411a"/><stop offset="1" stop-color="#8e1f06"/></radialGradient>
+          <linearGradient id="chick" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e08a2c"/><stop offset=".55" stop-color="#a8501a"/><stop offset="1" stop-color="#5e2509"/></linearGradient>
+          <linearGradient id="plan" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd35c"/><stop offset="1" stop-color="#e29a15"/></linearGradient>
+          <radialGradient id="rice" cx="40%" cy="30%" r="80%"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#efe3c8"/></radialGradient>
+        </defs>
+        <ellipse cx="200" cy="362" rx="150" ry="16" fill="rgba(0,0,0,.35)"/>
+        <circle cx="200" cy="200" r="190" fill="url(#rim)"/>
+        <circle cx="200" cy="200" r="190" fill="none" stroke="rgba(0,0,0,.08)" stroke-width="2"/>
+        <circle cx="200" cy="200" r="148" fill="url(#well)"/>
+        <circle cx="200" cy="200" r="148" fill="none" stroke="rgba(0,0,0,.07)" stroke-width="3"/>
+        <!-- sauce -->
+        <path d="M120 250c-20-40 6-92 60-98 52-6 108 16 114 66 5 44-40 66-90 62-40-3-70-8-84-30z" fill="url(#sauce)"/>
+        <path d="M150 190c20-18 60-22 90-8" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="5" stroke-linecap="round"/>
+        <!-- riz -->
+        <g>
+          <path d="M92 168c-14-34 14-66 52-62 40 4 62 34 46 66-14 28-82 40-98-4z" fill="url(#rice)"/>
+          <g fill="#e6d7b4" opacity=".9">
+            <ellipse cx="112" cy="128" rx="7" ry="2.6" transform="rotate(30 112 128)"/><ellipse cx="136" cy="118" rx="7" ry="2.6" transform="rotate(-20 136 118)"/>
+            <ellipse cx="158" cy="132" rx="7" ry="2.6" transform="rotate(50 158 132)"/><ellipse cx="124" cy="150" rx="7" ry="2.6" transform="rotate(10 124 150)"/>
+            <ellipse cx="150" cy="156" rx="7" ry="2.6" transform="rotate(-40 150 156)"/><ellipse cx="108" cy="162" rx="7" ry="2.6" transform="rotate(-10 108 162)"/>
+            <ellipse cx="172" cy="150" rx="7" ry="2.6" transform="rotate(25 172 150)"/><ellipse cx="140" cy="136" rx="7" ry="2.6"/>
+          </g>
+        </g>
+        <!-- poulet -->
+        <g transform="rotate(-18 250 250)">
+          <path d="M190 232c4-34 40-52 76-44 38 8 54 40 40 66-14 26-52 34-86 24-22-6-32-24-30-46z" fill="url(#chick)"/>
+          <path d="M206 222c20-10 46-12 66-2M204 246c24-6 52-4 74 6M222 266c16 2 36-2 50-12" fill="none" stroke="#3a1505" stroke-width="5" stroke-linecap="round" opacity=".55"/>
+          <path d="M214 214c16-10 40-12 56-4" fill="none" stroke="rgba(255,225,160,.7)" stroke-width="4" stroke-linecap="round"/>
+          <path d="M298 254c14 6 30 0 38-12" fill="none" stroke="#f4efe3" stroke-width="9" stroke-linecap="round"/>
+          <circle cx="342" cy="238" r="9" fill="#f4efe3"/><circle cx="334" cy="248" r="8" fill="#eae3d3"/>
+        </g>
+        <g transform="rotate(14 150 280)">
+          <path d="M104 262c2-24 28-38 54-32 30 7 42 30 30 50-12 20-44 26-68 16-12-5-18-18-16-34z" fill="url(#chick)"/>
+          <path d="M118 256c16-8 36-8 50 2M120 276c18-4 38 0 52 10" fill="none" stroke="#3a1505" stroke-width="5" stroke-linecap="round" opacity=".55"/>
+          <path d="M126 250c12-6 28-8 38-2" fill="none" stroke="rgba(255,225,160,.7)" stroke-width="4" stroke-linecap="round"/>
+        </g>
+        <!-- alloco -->
+        <g>
+          <ellipse cx="292" cy="130" rx="36" ry="16" transform="rotate(35 292 130)" fill="url(#plan)"/>
+          <ellipse cx="268" cy="104" rx="34" ry="15" transform="rotate(62 268 104)" fill="url(#plan)"/>
+          <ellipse cx="318" cy="168" rx="32" ry="14" transform="rotate(14 318 168)" fill="url(#plan)"/>
+          <ellipse cx="240" cy="96" rx="30" ry="13" transform="rotate(85 240 96)" fill="url(#plan)"/>
+          <g fill="none" stroke="#9a5a05" stroke-width="3" stroke-linecap="round" opacity=".55">
+            <path d="M270 122c12 6 26 8 38 4"/><path d="M246 98c8 8 20 12 30 10"/><path d="M300 166c10 4 22 4 32 0"/>
+          </g>
+        </g>
+        <!-- tomates, citron, herbes -->
+        <g>
+          <circle cx="102" cy="206" r="21" fill="#e2362a"/><circle cx="102" cy="206" r="15" fill="#f06a52"/>
+          <g fill="#ffe1a6"><ellipse cx="96" cy="202" rx="3" ry="5"/><ellipse cx="108" cy="204" rx="3" ry="5"/><ellipse cx="102" cy="214" rx="3" ry="5"/></g>
+          <path d="M318 224a28 28 0 0 1-48 22l48-22z" fill="#9bd24a"/><path d="M312 226a22 22 0 0 1-36 16l36-16z" fill="#d6ef8a"/>
+          <path d="M160 96c-8-12-22-14-32-6 10 10 22 12 32 6zM182 88c4-14 18-20 30-14-6 12-18 18-30 14z" fill="#3fbf6f"/>
+          <circle cx="226" cy="320" r="3.2" fill="#c1230c"/><circle cx="240" cy="326" r="3.2" fill="#c1230c"/><circle cx="212" cy="326" r="3.2" fill="#c1230c"/>
+        </g>
+        <g class="steam" transform="translate(0 40)">
+          <path d="M150 90c-14-18 14-30 0-48"/><path d="M200 80c-14-18 14-30 0-48"/><path d="M250 90c-14-18 14-30 0-48"/>
+        </g>
+      </svg>
+      <span class="sticker s1">Braisé au charbon</span>
+      <span class="sticker s2">Piment à part</span>
+    </div>
+  </div>
+</section>
+
+<section class="today" id="jour" style="padding-top:20px">
+  <div class="wrap">
+    <div class="today-card" id="todayCard"></div>
+  </div>
+</section>
+
+<section id="menu">
+  <div class="wrap">
+    <div class="head">
+      <h2>Le menu</h2>
+      <p>Choisissez vos plats, ajoutez-les au panier, puis envoyez votre commande sur WhatsApp. Le restaurant la confirme tout de suite.</p>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Catégories du menu" id="tabs"></div>
+    <div class="grid" id="grid" aria-live="polite"></div>
+    <p class="note">Menu et prix donnés à titre d'exemple pour cette page de démonstration.</p>
+  </div>
+</section>
+
+<section class="how" id="commander">
+  <div class="wrap">
+    <div class="head">
+      <h2>Commander, c'est simple</h2>
+      <p>Pas d'application à installer, pas de compte à créer.</p>
+    </div>
+    <div class="steps">
+      <div class="st"><h3>Choisissez</h3><p>Parcourez le menu et ajoutez vos plats préférés au panier.</p></div>
+      <div class="st"><h3>Envoyez</h3><p>Indiquez votre nom et votre adresse. Votre commande part déjà écrite sur WhatsApp.</p></div>
+      <div class="st"><h3>Savourez</h3><p>Le restaurant confirme et prépare. Vous recevez votre repas chaud, ou vous passez le prendre.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="pourquoi">
+  <div class="wrap">
+    <div class="head"><h2>Notre cuisine</h2></div>
+    <div class="why">
+      <div class="w"><h3>Braisé au charbon</h3><p>Le poulet et le poisson sont grillés à la commande, sur la braise, pour garder le goût fumé.</p></div>
+      <div class="w"><h3>Produits du marché</h3><p>Des légumes, du poisson et des épices achetés frais, pour des recettes de chez nous.</p></div>
+      <div class="w"><h3>Chaud jusqu'à chez vous</h3><p>Des emballages qui gardent la chaleur et une livraison pensée pour arriver vite.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="infos" style="padding-top:20px">
+  <div class="wrap info">
+    <div class="box">
+      <h3>Horaires</h3>
+      <ul class="hours" id="hours"></ul>
+    </div>
+    <div class="box">
+      <h3>Nous trouver</h3>
+      <p>Cotonou, Bénin.</p>
+      <p>Livraison dans plusieurs quartiers de la ville, selon la distance.</p>
+      <p>Commande à emporter ou sur place possible.</p>
+      <p style="margin-top:16px"><a class="btn btn-wa btn-sm" href="#" id="waDirect">
+        <svg class="wa-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm4.52 11.99c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07s.89 2.4 1.01 2.56c.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.23-.16-.48-.29z"/></svg>
+        Une question ? Écrivez-nous</a></p>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="final">
+      <h2>Faim ? Ça se passe ici.</h2>
+      <p>Composez votre repas en deux minutes et envoyez-le sur WhatsApp.</p>
+      <a class="btn" href="#menu">Choisir mes plats</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">© 2026 La Braise d'Or. Restaurant fictif, page exemple conçue par <a href="#" id="credit">Harold dev</a>.</div>
+</footer>
+
+<!-- Panier -->
+<div class="veil" id="veil"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dTitle" aria-hidden="true">
+  <div class="d-head"><h3 id="dTitle">Votre panier</h3><button class="x" id="closeCart" type="button" aria-label="Fermer le panier">✕</button></div>
+  <div class="d-body" id="cartBody"></div>
+  <form class="order" id="orderForm" autocomplete="off" novalidate>
+    <div class="total"><span>Total</span><b id="total">0 FCFA</b></div>
+    <div class="modes" role="radiogroup" aria-label="Mode de réception">
+      <input type="radio" name="mode" id="m1" value="Livraison" checked><label for="m1">Livraison</label>
+      <input type="radio" name="mode" id="m2" value="À emporter"><label for="m2">À emporter</label>
+      <input type="radio" name="mode" id="m3" value="Sur place"><label for="m3">Sur place</label>
+    </div>
+    <input class="f" type="text" id="cName" placeholder="Votre prénom" autocomplete="given-name">
+    <input class="f" type="text" id="cAddr" placeholder="Quartier et repère pour la livraison">
+    <input class="f" type="text" id="cNote" placeholder="Une précision ? (piment, sans oignon…)">
+    <div class="err" id="err" role="alert"></div>
+    <button class="btn btn-wa" type="submit">
+      <svg class="wa-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm4.52 11.99c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07s.89 2.4 1.01 2.56c.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.23-.16-.48-.29z"/></svg>
+      Commander sur WhatsApp
+    </button>
+  </form>
+</aside>
+
+<button class="fab" id="fab" type="button"><span id="fabL">Voir le panier</span><span id="fabR"></span></button>
+<div class="toast" id="toast" role="status"></div>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt" hidden>
+  <div class="mbox">
+    <h3 id="mt">Aperçu de la commande</h3>
+    <p>Voici le message qui serait envoyé au restaurant. Sur un vrai site, WhatsApp s'ouvre avec ce texte déjà écrit.</p>
+    <pre id="mmsg"></pre>
+    <div class="mrow"><button class="btn btn-wa btn-sm" type="button" id="mcopy">Copier le message</button><button class="btn btn-line btn-sm" type="button" id="mclose">Fermer</button></div>
+  </div>
+</div>
+
+<script>
+(function(){
+'use strict';
+
+/* ============ RÉGLAGES À MODIFIER ============ */
+var CONFIG = {
+  nom: "La Braise d'Or",
+  whatsapp: "",                       // numéro du restaurant (format international, sans + ni espaces). Vide = démonstration : un aperçu du message s'affiche
+  devise: "FCFA",
+  fuseau: "Africa/Porto-Novo",
+  // Horaires : 0 = dimanche … 6 = samedi. [ouverture, fermeture] en heures. null = fermé.
+  horaires: {1:[10,22],2:[10,22],3:[10,22],4:[10,22],5:[10,23],6:[10,23],0:[12,21]},
+  credit: "../"
+};
+
+/* ============ MENU ============
+   photo : mettez l'adresse d'une photo pour remplacer l'illustration (laisser vide sinon) */
+var MENU = [
+  {id:"poulet",  cat:"Grillades", nom:"Poulet braisé",           desc:"Demi-poulet mariné, grillé au charbon, servi avec oignons et piment.",  prix:3500, emoji:"🍗", tag:"Best-seller", photo:""},
+  {id:"poisson", cat:"Grillades", nom:"Poisson braisé",          desc:"Carpe entière marinée aux épices, grillée et servie avec alloco.",       prix:4500, emoji:"🐟", tag:"Signature",   photo:""},
+  {id:"brochette",cat:"Grillades",nom:"Brochettes de bœuf",      desc:"Six brochettes tendres, sauce pimentée et oignons croquants.",           prix:2000, emoji:"🍢", tag:"",            photo:""},
+  {id:"mixte",   cat:"Grillades", nom:"Plateau mixte à partager",desc:"Poulet, poisson et brochettes pour deux ou trois personnes.",            prix:9500, emoji:"🍖", tag:"À partager",  photo:""},
+  {id:"igname",  cat:"Plats du pays", nom:"Igname pilée, sauce arachide", desc:"Igname pilée bien lisse, sauce arachide parfumée et viande au choix.", prix:3000, emoji:"🥘", tag:"",        photo:""},
+  {id:"jollof",  cat:"Plats du pays", nom:"Riz jollof",          desc:"Riz parfumé à la tomate, poulet grillé et salade fraîche.",              prix:2500, emoji:"🍛", tag:"Favori",      photo:""},
+  {id:"alloco",  cat:"Plats du pays", nom:"Alloco et poisson",   desc:"Bananes plantain dorées, poisson frit et sauce pimentée.",               prix:3000, emoji:"🍌", tag:"",            photo:""},
+  {id:"atassi",  cat:"Plats du pays", nom:"Atassi",              desc:"Riz et haricots cuisinés ensemble, avec sauce et poisson frit.",         prix:2000, emoji:"🍚", tag:"",            photo:""},
+  {id:"bissap",  cat:"Boissons", nom:"Jus de bissap",            desc:"Fleur d'hibiscus, menthe et une pointe de vanille. Bien frais.",         prix:1000, emoji:"🥤", tag:"Maison",      photo:""},
+  {id:"gingembre",cat:"Boissons",nom:"Jus de gingembre",         desc:"Gingembre frais, citron et ananas. Un coup de fouet.",                   prix:1000, emoji:"🍹", tag:"Maison",      photo:""},
+  {id:"eau",     cat:"Boissons", nom:"Eau minérale",             desc:"Bouteille d'eau fraîche de 1,5 L.",                                      prix:500,  emoji:"💧", tag:"",            photo:""},
+  {id:"beignets",cat:"Desserts", nom:"Beignets de banane",       desc:"Beignets chauds, croustillants dehors et fondants dedans.",              prix:1000, emoji:"🥞", tag:"Chaud",       photo:""},
+  {id:"fruits",  cat:"Desserts", nom:"Salade de fruits frais",   desc:"Ananas, mangue, papaye et citron vert de saison.",                       prix:1500, emoji:"🍍", tag:"",            photo:""}
+];
+// Plat du jour selon le jour de la semaine (0 = dimanche)
+var JOUR = {0:"mixte",1:"jollof",2:"poisson",3:"igname",4:"poulet",5:"brochette",6:"mixte"};
+var JOURS = ["Dimanche","Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi"];
+var ENVIES = ["poulet braisé","poisson braisé","igname pilée","riz jollof","brochettes de bœuf","jus de bissap bien frais"];
+
+/* ============ OUTILS ============ */
+var $ = function(id){return document.getElementById(id);};
+function fcfa(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' '+CONFIG.devise;}
+function byId(id){for(var i=0;i<MENU.length;i++)if(MENU[i].id===id)return MENU[i];}
+var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Heure locale du restaurant
+function maintenant(){
+  var f=new Intl.DateTimeFormat('fr-FR',{timeZone:CONFIG.fuseau,weekday:'short',hour:'numeric',minute:'numeric',hour12:false});
+  var o={};f.formatToParts(new Date()).forEach(function(p){o[p.type]=p.value;});
+  var map={'dim.':0,'lun.':1,'mar.':2,'mer.':3,'jeu.':4,'ven.':5,'sam.':6};
+  return {jour:map[o.weekday],h:(+o.hour%24)+(+o.minute)/60};
+}
+function pad(n){return (n<10?'0':'')+n;}
+
+/* ============ STATUT OUVERT / FERMÉ + HORAIRES ============ */
+function statut(){
+  var t=maintenant(),h=CONFIG.horaires[t.jour],el=$('status'),sp=el.querySelector('span');
+  var ouvert=h&&t.h>=h[0]&&t.h<h[1];
+  el.className='status '+(ouvert?'open':'closed');
+  if(ouvert){sp.textContent='Ouvert maintenant, jusqu’à '+h[1]+' h';}
+  else{
+    var j=t.jour,d=0,prochain=null;
+    if(h&&t.h<h[0]){prochain='aujourd’hui à '+h[0]+' h';}
+    else{for(d=1;d<=7;d++){var n=(j+d)%7;if(CONFIG.horaires[n]){prochain=(d===1?'demain':JOURS[n].toLowerCase())+' à '+CONFIG.horaires[n][0]+' h';break;}}}
+    sp.textContent='Fermé pour le moment. Ouverture '+prochain;
+  }
+  var ul=$('hours');ul.innerHTML='';
+  [1,2,3,4,5,6,0].forEach(function(d){
+    var hh=CONFIG.horaires[d],li=document.createElement('li');
+    if(d===t.jour)li.className='today-h';
+    li.innerHTML='<span>'+JOURS[d]+'</span><b>'+(hh?hh[0]+' h – '+hh[1]+' h':'Fermé')+'</b>';
+    ul.appendChild(li);
+  });
+}
+
+/* ============ ENVIE DU MOMENT ============ */
+(function(){
+  var b=$('craving'),i=0;
+  if(reduce)return;
+  setInterval(function(){
+    b.classList.add('out');
+    setTimeout(function(){i=(i+1)%ENVIES.length;b.textContent=ENVIES[i];b.classList.remove('out');},360);
+  },2600);
+})();
+
+/* ============ PLAT DU JOUR ============ */
+function platDuJour(){
+  var t=maintenant(),d=byId(JOUR[t.jour]);
+  $('todayCard').innerHTML=
+    '<div class="big" aria-hidden="true">'+d.emoji+'</div>'+
+    '<div><small>Plat du jour, '+JOURS[t.jour].toLowerCase()+'</small><h3>'+d.nom+'</h3><p>'+d.desc+'</p></div>'+
+    '<button class="btn btn-fire" type="button" data-add="'+d.id+'">Ajouter · '+fcfa(d.prix)+'</button>';
+}
+
+/* ============ MENU : ONGLETS + CARTES ============ */
+var cats=['Tout'];MENU.forEach(function(m){if(cats.indexOf(m.cat)<0)cats.push(m.cat);});
+var catActive='Tout';
+function rendreOnglets(){
+  var box=$('tabs');box.innerHTML='';
+  cats.forEach(function(c){
+    var b=document.createElement('button');b.type='button';b.className='tab';b.setAttribute('role','tab');
+    b.setAttribute('aria-selected',c===catActive);b.textContent=c;
+    b.addEventListener('click',function(){catActive=c;rendreOnglets();rendreMenu();});
+    box.appendChild(b);
+  });
+}
+function rendreMenu(){
+  var g=$('grid');g.innerHTML='';
+  MENU.filter(function(m){return catActive==='Tout'||m.cat===catActive;}).forEach(function(m,i){
+    var q=panier[m.id]||0,c=document.createElement('article');
+    c.className='dish';c.style.animationDelay=(reduce?0:i*55)+'ms';
+    c.innerHTML=
+      '<div class="vis"><span class="emo" aria-hidden="true">'+m.emoji+'</span>'+(m.photo?'<img src="'+m.photo+'" alt="'+m.nom+'" loading="lazy">':'')+(m.tag?'<span class="tag">'+m.tag+'</span>':'')+'</div>'+
+      '<div class="dish-body"><h4>'+m.nom+'</h4><p>'+m.desc+'</p>'+
+      '<div class="buy"><span class="price">'+fcfa(m.prix)+'</span>'+
+      (q?'<span class="step"><button type="button" data-dec="'+m.id+'" aria-label="Retirer un '+m.nom+'">−</button><span>'+q+'</span><button type="button" data-add="'+m.id+'" aria-label="Ajouter un '+m.nom+'">+</button></span>'
+        :'<button class="add" type="button" data-add="'+m.id+'">Ajouter</button>')+
+      '</div></div>';
+    g.appendChild(c);
+  });
+}
+
+/* ============ PANIER ============ */
+var panier={};
+try{var sv=JSON.parse(localStorage.getItem('braise-panier')||'{}');Object.keys(sv).forEach(function(k){if(byId(k)&&sv[k]>0)panier[k]=sv[k];});}catch(e){}
+function sauver(){try{localStorage.setItem('braise-panier',JSON.stringify(panier));}catch(e){}}
+function totaux(){var n=0,t=0;Object.keys(panier).forEach(function(k){n+=panier[k];t+=panier[k]*byId(k).prix;});return {n:n,t:t};}
+var toastT,drawer=$('drawer');
+function toast(msg){if(drawer.classList.contains('on'))return;var t=$('toast');t.textContent=msg;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove('on');},1600);}
+function ajouter(id){panier[id]=(panier[id]||0)+1;maj();toast(byId(id).nom+' ajouté');var c=$('count');c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump');}
+function retirer(id){if(!panier[id])return;panier[id]--;if(panier[id]<=0)delete panier[id];maj();}
+function maj(){
+  sauver();var T=totaux();
+  $('count').textContent=T.n;$('total').textContent=fcfa(T.t);
+  $('fab').style.visibility=T.n?'visible':'hidden';$('fabR').textContent=T.n?T.n+' plat'+(T.n>1?'s':'')+' · '+fcfa(T.t):'';
+  var b=$('cartBody');
+  if(!T.n){b.innerHTML='<div class="empty"><b aria-hidden="true">🛒</b>Votre panier est vide.<br>Ajoutez un plat pour commencer.</div>';}
+  else{
+    b.innerHTML='';
+    Object.keys(panier).forEach(function(k){
+      var m=byId(k),q=panier[k],d=document.createElement('div');d.className='line-item';
+      d.innerHTML='<div class="n">'+m.emoji+' '+m.nom+'</div><div class="p">'+fcfa(m.prix*q)+'</div>'+
+        '<span class="step"><button type="button" data-dec="'+k+'" aria-label="Retirer un '+m.nom+'">−</button><span>'+q+'</span><button type="button" data-add="'+k+'" aria-label="Ajouter un '+m.nom+'">+</button></span>';
+      b.appendChild(d);
+    });
+  }
+  rendreMenu();
+}
+document.addEventListener('click',function(e){
+  var a=e.target.closest('[data-add]'),d=e.target.closest('[data-dec]');
+  if(a){ajouter(a.getAttribute('data-add'));}
+  else if(d){retirer(d.getAttribute('data-dec'));}
+});
+
+var veil=$('veil'),lastFocus=null;
+function ouvrir(){lastFocus=document.activeElement;drawer.classList.add('on');veil.classList.add('on');drawer.setAttribute('aria-hidden','false');$('closeCart').focus();}
+function fermer(){drawer.classList.remove('on');veil.classList.remove('on');drawer.setAttribute('aria-hidden','true');if(lastFocus)lastFocus.focus();}
+$('openCart').addEventListener('click',ouvrir);$('fab').addEventListener('click',ouvrir);
+$('closeCart').addEventListener('click',fermer);veil.addEventListener('click',fermer);
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&drawer.classList.contains('on'))fermer();});
+
+// Adresse utile seulement pour la livraison
+function modeCourant(){return document.querySelector('input[name="mode"]:checked').value;}
+function majAdresse(){$('cAddr').style.display=modeCourant()==='Livraison'?'block':'none';}
+document.querySelectorAll('input[name="mode"]').forEach(function(r){r.addEventListener('change',majAdresse);});
+
+function lienWhatsApp(texte){return 'https://wa.me/'+CONFIG.whatsapp+'?text='+encodeURIComponent(texte);}
+$('orderForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  var T=totaux(),err=$('err'),nom=$('cName').value.trim(),adr=$('cAddr').value.trim(),note=$('cNote').value.trim(),mode=modeCourant();
+  if(!T.n){err.textContent='Ajoutez au moins un plat à votre panier.';return;}
+  if(!nom){err.textContent='Indiquez votre prénom.';$('cName').focus();return;}
+  if(mode==='Livraison'&&!adr){err.textContent='Indiquez votre quartier pour la livraison.';$('cAddr').focus();return;}
+  err.textContent='';
+  var l=['Bonjour '+CONFIG.nom+', je souhaite commander :',''];
+  Object.keys(panier).forEach(function(k){var m=byId(k);l.push('• '+panier[k]+' × '+m.nom+' ('+fcfa(m.prix*panier[k])+')');});
+  l.push('','Total : '+fcfa(T.t),'Mode : '+mode);
+  if(mode==='Livraison')l.push('Adresse : '+adr);
+  if(note)l.push('Précision : '+note);
+  l.push('Prénom : '+nom);
+  var texte=l.join('\n');
+  if(!CONFIG.whatsapp){apercu(texte);return;}
+  var url=lienWhatsApp(texte);
+  var w=window.open(url,'_blank','noopener');if(!w)window.location.href=url;
+});
+
+// Aperçu de la commande (mode démonstration)
+var modal=$('modal');
+function apercu(t){$('mmsg').textContent=t;modal.hidden=false;$('mclose').focus();}
+$('mclose').addEventListener('click',function(){modal.hidden=true;});
+modal.addEventListener('click',function(e){if(e.target===modal)modal.hidden=true;});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')modal.hidden=true;});
+$('mcopy').addEventListener('click',function(){var b=this;try{navigator.clipboard.writeText($('mmsg').textContent).then(function(){b.textContent='Copié';});}catch(e){}});
+
+// Lien direct et crédit
+if(CONFIG.whatsapp){$('waDirect').href=lienWhatsApp('Bonjour '+CONFIG.nom+', j’ai une question.');$('waDirect').target='_blank';$('waDirect').rel='noopener';}else{$('waDirect').parentNode.style.display='none';}
+$('credit').href=CONFIG.credit;$('credit').target='_blank';$('credit').rel='noopener';
+
+/* ============ EFFET : ASSIETTE QUI SUIT LA SOURIS ============ */
+(function(){
+  var w=$('plateWrap'),p=$('plate');
+  if(reduce||!window.matchMedia('(pointer:fine)').matches)return;
+  w.addEventListener('pointermove',function(e){
+    var r=w.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+    p.style.transform='rotateY('+(x*14)+'deg) rotateX('+(-y*12)+'deg)';
+  });
+  w.addEventListener('pointerleave',function(){p.style.transform='';});
+})();
+
+/* ============ EFFET : BRAISES QUI MONTENT ============ */
+(function(){
+  var cv=$('embers'),cx=cv.getContext('2d'),W,H,P=[],run=true;
+  function taille(){var r=cv.parentNode.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);
+    var n=Math.round(Math.min(46,W/22));P=[];for(var i=0;i<n;i++)P.push(nouv(true));}
+  function nouv(init){return {x:Math.random()*W,y:init?Math.random()*H:H+10,r:Math.random()*2.2+.8,v:Math.random()*.7+.25,dx:(Math.random()-.5)*.35,a:Math.random()*.6+.3,ph:Math.random()*6.28};}
+  function dessiner(){
+    cx.clearRect(0,0,W,H);
+    P.forEach(function(p,i){
+      if(!reduce){p.y-=p.v;p.x+=p.dx+Math.sin(p.ph+=.02)*.25;if(p.y<-10)P[i]=nouv(false);}
+      var g=cx.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r*5);
+      g.addColorStop(0,'rgba(255,170,70,'+p.a+')');g.addColorStop(1,'rgba(255,90,31,0)');
+      cx.fillStyle=g;cx.beginPath();cx.arc(p.x,p.y,p.r*5,0,6.283);cx.fill();
+    });
+  }
+  function boucle(){if(run&&!reduce)dessiner();requestAnimationFrame(boucle);}
+  taille();dessiner();boucle();
+  var rt;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(taille,200);});
+  new IntersectionObserver(function(e){run=e[0].isIntersecting;}).observe(cv.parentNode);
+})();
+
+/* ============ DÉMARRAGE ============ */
+rendreOnglets();platDuJour();statut();maj();majAdresse();
+setInterval(statut,60000);
+})();
+</script>
+</body>
+</html>

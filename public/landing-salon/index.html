@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Salon Éclat | Coiffure à Cotonou – Réservez sur WhatsApp</title>
+<meta name="description" content="Salon Éclat, coiffure à Cotonou : tresses, coupe, coloration et soins. Réservez votre créneau en 30 secondes sur WhatsApp. Projet exemple réalisé par Harold dev.">
+<meta name="theme-color" content="#24102f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#24102f;
+  --ink-soft:#5d4a6b;
+  --bg:#f8f5fc;
+  --card:#ffffff;
+  --line:#e4dcef;
+  --plum:#3b1a4d;
+  --magenta:#c2307a;
+  --gold:#f0a93a;
+  --wa:#1fa855;
+  --radius:22px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{font-family:'Manrope',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:17px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3{font-family:'Syne',system-ui,sans-serif;line-height:1.05;letter-spacing:-.02em}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+section{padding:80px 0}
+
+.demo{background:var(--ink);color:#e9dff3;font-size:.85rem;text-align:center;padding:9px 16px}
+.demo a{color:var(--gold);font-weight:600}
+
+header{position:sticky;top:0;z-index:40;background:rgba(248,245,252,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:66px;gap:12px}
+.logo{font:800 1.45rem 'Syne',sans-serif;text-decoration:none;display:flex;align-items:center;gap:9px}
+.logo i{width:16px;height:16px;border-radius:50% 50% 50% 0;background:linear-gradient(135deg,var(--magenta),var(--gold));transform:rotate(-45deg);display:block}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;font:700 1rem 'Manrope',sans-serif;padding:15px 26px;border-radius:999px;text-decoration:none;border:0;cursor:pointer;transition:transform .15s,box-shadow .2s}
+.btn:active{transform:scale(.98)}
+.btn-wa{background:var(--wa);color:#fff;box-shadow:0 12px 28px -12px rgba(31,168,85,.9)}
+.btn-wa:hover{box-shadow:0 16px 34px -10px rgba(31,168,85,1)}
+.btn-ghost{background:transparent;border:2px solid var(--ink);color:var(--ink)}
+.btn-ghost:hover{background:var(--ink);color:#fff}
+.btn-sm{padding:10px 18px;font-size:.92rem}
+.wa-ico{width:20px;height:20px;fill:currentColor;flex:none}
+
+/* Hero */
+.hero{padding:54px 0 70px;background:radial-gradient(900px 420px at 85% 0%,rgba(194,48,122,.16),transparent 60%),radial-gradient(700px 360px at 0% 100%,rgba(240,169,58,.18),transparent 60%)}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center}
+.pill{display:inline-block;background:#fff;border:1px solid var(--line);color:var(--plum);font-weight:600;font-size:.88rem;padding:7px 15px;border-radius:999px;margin-bottom:22px}
+.hero h1{font-size:clamp(2.5rem,7vw,4.6rem);font-weight:800;margin-bottom:20px}
+.hero h1 em{font-style:normal;background:linear-gradient(transparent 60%,var(--gold) 60%)}
+.hero p.lead{font-size:1.15rem;color:var(--ink-soft);max-width:520px;margin-bottom:28px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:26px}
+.trust{display:flex;flex-wrap:wrap;gap:8px 22px;list-style:none;color:var(--ink-soft);font-size:.95rem}
+.trust li::before{content:"✓ ";color:var(--magenta);font-weight:800}
+
+/* Booking card */
+.book{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:0 30px 60px -34px rgba(59,26,77,.55)}
+.book h2{font-size:1.5rem;margin-bottom:4px}
+.book .sub{color:var(--ink-soft);font-size:.93rem;margin-bottom:18px}
+fieldset{border:0;margin-bottom:16px}
+legend{font-weight:700;font-size:.9rem;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips label{cursor:pointer;border:1.5px solid var(--line);border-radius:999px;padding:8px 15px;font-weight:600;font-size:.92rem;background:#fff;transition:.15s}
+.chips label:hover{border-color:var(--magenta)}
+.chips input:checked + label{background:var(--plum);border-color:var(--plum);color:#fff}
+.chips input:focus-visible + label{outline:3px solid var(--gold);outline-offset:2px}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:18px;font-weight:700;font-size:.9rem}
+.field input{font:500 1rem 'Manrope',sans-serif;padding:13px 15px;border:1.5px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink)}
+.field input:focus{outline:3px solid var(--gold);border-color:transparent}
+.book .btn{width:100%}
+.book .note{font-size:.82rem;color:var(--ink-soft);text-align:center;margin-top:10px}
+
+/* Services */
+.head{max-width:620px;margin-bottom:40px}
+.head h2{font-size:clamp(2rem,5vw,3rem);font-weight:800;margin-bottom:10px}
+.head p{color:var(--ink-soft);font-size:1.06rem}
+.services{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.svc{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px 22px;display:flex;flex-direction:column}
+.svc .sw{height:96px;border-radius:16px;margin-bottom:18px;position:relative;overflow:hidden}
+.svc .sw::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.18) 0 3px,transparent 3px 14px)}
+.s1 .sw{background:linear-gradient(135deg,#3b1a4d,#c2307a)}
+.s2 .sw{background:linear-gradient(135deg,#24102f,#5d4a6b)}
+.s3 .sw{background:linear-gradient(135deg,#c2307a,#f0a93a)}
+.s4 .sw{background:linear-gradient(135deg,#f0a93a,#3b1a4d)}
+.svc h3{font-size:1.25rem;margin-bottom:6px}
+.svc p{color:var(--ink-soft);font-size:.94rem;margin-bottom:16px;flex:1}
+.price{font:700 1.05rem 'Syne',sans-serif;color:var(--magenta)}
+.price small{display:block;font:500 .78rem 'Manrope',sans-serif;color:var(--ink-soft)}
+.disclaimer{margin-top:18px;font-size:.88rem;color:var(--ink-soft)}
+
+/* Steps */
+.how{background:var(--plum);color:#fff}
+.how .head p{color:#d9c8e6}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:s}
+.step{border:1px solid rgba(255,255,255,.18);border-radius:var(--radius);padding:26px 24px;background:rgba(255,255,255,.05);counter-increment:s}
+.step::before{content:counter(s);display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--gold);color:var(--ink);font:800 1.15rem 'Syne',sans-serif;margin-bottom:14px}
+.step h3{font-size:1.25rem;margin-bottom:6px}
+.step p{color:#d9c8e6;font-size:.97rem}
+
+/* Infos */
+.info{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+.box{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+.box h3{font-size:1.35rem;margin-bottom:14px}
+.hours{list-style:none}
+.hours li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:.98rem}
+.hours li:first-child{border-top:0}
+.hours b{font-weight:700}
+details{border-top:1px solid var(--line);padding:14px 0}
+details:first-of-type{border-top:0}
+summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::after{content:"+";color:var(--magenta);font-size:1.3rem;line-height:1}
+details[open] summary::after{content:"–"}
+details p{color:var(--ink-soft);margin-top:8px;font-size:.96rem}
+
+/* Final CTA */
+.final{background:linear-gradient(135deg,var(--magenta),var(--plum));color:#fff;text-align:center;border-radius:28px;padding:56px 24px}
+.final h2{font-size:clamp(1.9rem,5vw,3rem);font-weight:800;margin-bottom:12px}
+.final p{color:#f3e5f7;max-width:520px;margin:0 auto 26px}
+footer{padding:30px 0 90px;color:var(--ink-soft);font-size:.9rem;text-align:center}
+footer a{color:var(--plum);font-weight:700}
+
+.float{position:fixed;left:16px;right:16px;bottom:16px;z-index:50;display:none}
+.float .btn{width:100%;box-shadow:0 16px 34px -10px rgba(0,0,0,.45)}
+
+.modal{position:fixed;inset:0;background:rgba(36,16,47,.6);display:grid;place-items:center;padding:20px;z-index:100}
+.modal[hidden]{display:none}
+.mbox{background:#fff;border-radius:22px;padding:26px;max-width:460px;width:100%}
+.mbox h3{font-size:1.5rem;margin-bottom:8px}
+.mbox p{color:var(--ink-soft);font-size:.95rem;margin-bottom:14px}
+.mbox pre{white-space:pre-wrap;font:500 .95rem 'Manrope',sans-serif;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:16px}
+.mrow{display:flex;gap:10px;flex-wrap:wrap}
+@media (max-width:900px){
+  .hero-grid,.info{grid-template-columns:1fr}
+  .services{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  body{font-size:16px}
+  section{padding:56px 0}
+  .services{grid-template-columns:1fr}
+  .nav .btn-sm{display:none}
+  .hero-cta .btn{width:100%}
+  .float{display:block}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+
+<div class="demo">Projet exemple de landing page, réalisé par <a href="../index.html">Harold dev</a>. Salon, tarifs et horaires sont fictifs.</div>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#haut"><i></i>Salon Éclat</a>
+    <a class="btn btn-wa btn-sm" href="#reserver">Réserver</a>
+  </div>
+</header>
+
+<main id="haut">
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="pill">Coiffure à Cotonou</span>
+      <h1>Une coiffure qui vous ressemble, <em>sans attendre.</em></h1>
+      <p class="lead">Tresses, coupe, coloration et soins. Choisissez votre prestation, votre créneau, et envoyez votre demande sur WhatsApp en 30 secondes.</p>
+      <div class="hero-cta">
+        <a class="btn btn-wa" href="#reserver">
+          <svg class="wa-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 4.54 0 8.24 3.7 8.24 8.24s-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07s.89 2.4 1.01 2.56c.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.23-.16-.48-.29z"/></svg>
+          Réserver sur WhatsApp
+        </a>
+        <a class="btn btn-ghost" href="#services">Voir les prestations</a>
+      </div>
+      <ul class="trust">
+        <li>Réponse rapide sur WhatsApp</li>
+        <li>Sur rendez-vous, sans attente</li>
+        <li>Paiement sur place</li>
+      </ul>
+    </div>
+
+    <form class="book" id="reserver" autocomplete="off">
+      <h2>Réservez votre créneau</h2>
+      <p class="sub">Votre message part déjà écrit sur WhatsApp. Il ne reste qu'à l'envoyer.</p>
+      <fieldset>
+        <legend>Prestation</legend>
+        <div class="chips">
+          <input type="radio" name="svc" id="sv1" value="Tresses" checked><label for="sv1">Tresses</label>
+          <input type="radio" name="svc" id="sv2" value="Coupe homme"><label for="sv2">Coupe homme</label>
+          <input type="radio" name="svc" id="sv3" value="Coloration"><label for="sv3">Coloration</label>
+          <input type="radio" name="svc" id="sv4" value="Soin cheveux"><label for="sv4">Soin cheveux</label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Jour souhaité</legend>
+        <div class="chips">
+          <input type="radio" name="day" id="d1" value="aujourd'hui"><label for="d1">Aujourd'hui</label>
+          <input type="radio" name="day" id="d2" value="demain" checked><label for="d2">Demain</label>
+          <input type="radio" name="day" id="d3" value="ce week-end"><label for="d3">Ce week-end</label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Moment de la journée</legend>
+        <div class="chips">
+          <input type="radio" name="time" id="t1" value="le matin" checked><label for="t1">Matin</label>
+          <input type="radio" name="time" id="t2" value="l'après-midi"><label for="t2">Après-midi</label>
+          <input type="radio" name="time" id="t3" value="en fin de journée"><label for="t3">Fin de journée</label>
+        </div>
+      </fieldset>
+      <label class="field" for="name">Votre prénom
+        <input type="text" id="name" name="name" placeholder="Ex. Aïcha" autocomplete="given-name" required>
+      </label>
+      <button class="btn btn-wa" type="submit">
+        <svg class="wa-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 4.54 0 8.24 3.7 8.24 8.24s-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07s.89 2.4 1.01 2.56c.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.23-.16-.48-.29z"/></svg>
+        Envoyer ma demande
+      </button>
+      <p class="note">Le salon confirme votre créneau par message.</p>
+    </form>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <div class="head">
+      <h2>Nos prestations</h2>
+      <p>Quatre prestations claires, avec un prix de départ affiché. Le tarif final dépend de la longueur et du style choisi.</p>
+    </div>
+    <div class="services">
+      <article class="svc s1"><div class="sw"></div><h3>Tresses</h3><p>Tresses collées, nattes, vanilles. On vous montre le modèle avant de commencer.</p><div class="price">dès 8 000 FCFA<small>environ 2 à 4 h</small></div></article>
+      <article class="svc s2"><div class="sw"></div><h3>Coupe homme</h3><p>Coupe nette, dégradé, contours et barbe, avec finition soignée.</p><div class="price">dès 2 000 FCFA<small>environ 30 min</small></div></article>
+      <article class="svc s3"><div class="sw"></div><h3>Coloration</h3><p>Couleur complète ou mèches, avec un produit adapté à votre cheveu.</p><div class="price">dès 10 000 FCFA<small>environ 2 h</small></div></article>
+      <article class="svc s4"><div class="sw"></div><h3>Soin cheveux</h3><p>Soin hydratant ou réparateur, massage et brushing.</p><div class="price">dès 5 000 FCFA<small>environ 1 h</small></div></article>
+    </div>
+    <p class="disclaimer">Tarifs et durées donnés à titre d'exemple pour cette page de démonstration.</p>
+  </div>
+</section>
+
+<section class="how">
+  <div class="wrap">
+    <div class="head">
+      <h2>Réserver prend 30 secondes</h2>
+      <p>Pas d'appel, pas d'attente au téléphone.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><h3>Vous choisissez</h3><p>La prestation, le jour et le moment qui vous arrangent.</p></div>
+      <div class="step"><h3>Vous envoyez</h3><p>Un bouton ouvre WhatsApp avec votre message déjà écrit.</p></div>
+      <div class="step"><h3>Le salon confirme</h3><p>Vous recevez l'heure exacte. Il ne reste qu'à venir.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap info">
+    <div class="box">
+      <h3>Horaires</h3>
+      <ul class="hours">
+        <li><span>Lundi à vendredi</span><b>9 h – 19 h</b></li>
+        <li><span>Samedi</span><b>8 h – 20 h</b></li>
+        <li><span>Dimanche</span><b>Sur rendez-vous</b></li>
+      </ul>
+      <p class="disclaimer">Cotonou, Bénin. Horaires donnés à titre d'exemple.</p>
+    </div>
+    <div class="box">
+      <h3>Questions fréquentes</h3>
+      <details><summary>Faut-il réserver à l'avance ?</summary><p>C'est conseillé, surtout le samedi. La réservation WhatsApp garantit votre créneau.</p></details>
+      <details><summary>Comment je paie ?</summary><p>Sur place, à la fin de la prestation.</p></details>
+      <details><summary>Puis-je venir avec mon modèle ?</summary><p>Oui. Envoyez une photo sur WhatsApp et le salon vous dit si c'est faisable et le prix.</p></details>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="final">
+      <h2>Prête pour votre nouveau style ?</h2>
+      <p>Envoyez votre demande maintenant. Le salon vous répond avec l'heure exacte.</p>
+      <a class="btn btn-wa" href="#reserver">Réserver sur WhatsApp</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">Page exemple conçue par <a href="../index.html">Harold dev</a>, développeur web à Cotonou. Salon fictif.</div>
+</footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt" hidden>
+  <div class="mbox">
+    <h3 id="mt">Aperçu de la demande</h3>
+    <p>Voici le message qui serait envoyé au salon. Sur un vrai site, WhatsApp s'ouvre avec ce texte déjà écrit.</p>
+    <pre id="mmsg"></pre>
+    <div class="mrow"><button class="btn btn-wa btn-sm" type="button" id="mcopy">Copier le message</button><button class="btn btn-ghost btn-sm" type="button" id="mclose">Fermer</button></div>
+  </div>
+</div>
+
+<div class="float"><a class="btn btn-wa" href="#reserver">Réserver sur WhatsApp</a></div>
+
+<script>
+(function(){
+  // Numéro WhatsApp du salon (format international, sans + ni espaces).
+  // Vide : la page est en démonstration et affiche un aperçu du message au lieu d'ouvrir WhatsApp.
+  var NUMERO = "";   // laisser vide = mode démonstration (aperçu du message)
+  var form = document.getElementById('reserver');
+  var modal=document.getElementById('modal'),mm=document.getElementById('mmsg');
+  function apercu(t){mm.textContent=t;modal.hidden=false;document.getElementById('mclose').focus();}
+  document.getElementById('mclose').addEventListener('click',function(){modal.hidden=true;});
+  modal.addEventListener('click',function(e){if(e.target===modal)modal.hidden=true;});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')modal.hidden=true;});
+  document.getElementById('mcopy').addEventListener('click',function(){
+    var b=this;try{navigator.clipboard.writeText(mm.textContent).then(function(){b.textContent='Copié';});}catch(e){}
+  });
+  function val(n){var e=form.querySelector('input[name="'+n+'"]:checked');return e?e.value:'';}
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var nom = form.elements['name'].value.trim();
+    if(!nom){form.elements['name'].focus();return;}
+    var msg = "Bonjour Salon Éclat, c'est " + nom + ". Je voudrais réserver : " + val('svc') + ", " + val('day') + ", " + val('time') + ". Merci de me confirmer l'heure.";
+    if(!NUMERO){apercu(msg);return;}
+    var url = "https://wa.me/" + NUMERO + "?text=" + encodeURIComponent(msg);
+    window.open(url,'_blank','noopener');
+  });
+})();
+</script>
+</body>
+</html>

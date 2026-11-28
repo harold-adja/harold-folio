@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://harold-folio.onrender.com/sitemap.xml
